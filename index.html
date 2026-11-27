@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetalBot — Smart Voice & Touch Robot Controller</title>
+  <style>
+    :root {
+      --bg: #0C141B;
+      --panel: #17242E;
+      --line: #2B3D49;
+      --muted: #91A5B1;
+      --blue: #67BDE5;
+      --green: #81DBA8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(103, 189, 229, 0.12);
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--blue); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #2388B8, #1B6B93);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: 14px;
+      border: 1px solid var(--blue);
+      box-shadow: 0 10px 28px rgba(35, 136, 184, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(103, 189, 229, 0.4);
+    }
+    .meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+      text-align: left;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      color: var(--green);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    footer {
+      margin-top: 48px;
+      font-size: 12px;
+      color: #5B707D;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">METALBOT / CONTROL</div>
+    <h1>Precision Robotics, <span>Voice & Touch</span></h1>
+    <p class="subtitle">
+      Control your MetalBot rover and 3-servo robotic arm with ultra-low-latency dual joysticks, live camera telemetry, and hands-free AI voice task commands.
+    </p>
+
+    <!-- Replace href with your GitHub Releases APK direct link -->
+    <a class="download-btn" href="https://github.com/YOUR_USERNAME/metalbot-controller/releases/latest/download/MetalBot.apk">
+      <span>⬇ Download Android App (APK)</span>
+    </a>
+    <div class="meta">Android 8.0+ · Offline Local Wi-Fi Control · v1.0</div>
+
+    <div class="features">
+      <div class="card">
+        <h3>🎙️ AI Voice Task Chaining</h3>
+        <p>Speak natural multi-step instructions like <em>"Forward 30 cm, then pick up"</em> with push-to-talk or single-tap control.</p>
+      </div>
+      <div class="card">
+        <h3>🦾 3-Servo Smart Arm</h3>
+        <p>Full-body base rotation, smooth arm elevation, and adaptive slow-closing gripper tailored to object size.</p>
+      </div>
+      <div class="card">
+        <h3>📳 Haptic Speed Zones</h3>
+        <p>Tactile vibration feedback across slow, mid, and max throttle zones with automatic link-loss safety stop.</p>
+      </div>
+    </div>
+
+    <footer>© 2026 MetalBot Robotics</footer>
+  </div>
+</body>
+</html>

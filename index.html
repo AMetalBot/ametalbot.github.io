@@ -3,142 +3,441 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MetalBot — Smart Voice & Touch Robot Controller</title>
+  <title>MetalBot — AI Voice & Touch Robotics</title>
   <style>
     :root {
-      --bg: #0C141B;
-      --panel: #17242E;
-      --line: #2B3D49;
+      --bg: #080E14;
+      --bg-deep: #05090D;
+      --panel: rgba(23, 36, 46, 0.72);
+      --line: rgba(103, 189, 229, 0.25);
       --muted: #91A5B1;
       --blue: #67BDE5;
+      --blue-strong: #2388B8;
       --green: #81DBA8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 20%, #10202E 0%, var(--bg) 55%, var(--bg-deep) 100%);
       color: #ffffff;
       min-height: 100vh;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      position: relative;
     }
-    .container {
-      max-width: 760px;
+
+    /* Background Animated Particle & Grid Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      padding: 32px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(103, 189, 229, 0.12);
-      border: 1px solid var(--blue);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-    }
-    h1 span { color: var(--blue); }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-      max-width: 560px;
-      margin: 0 auto 32px;
-    }
-    .download-btn {
+
+    /* Top Status Pill */
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, #2388B8, #1B6B93);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 16px 32px;
-      border-radius: 14px;
-      border: 1px solid var(--blue);
-      box-shadow: 0 10px 28px rgba(35, 136, 184, 0.3);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(103, 189, 229, 0.4);
-    }
-    .meta {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-top: 48px;
-      text-align: left;
-    }
-    .card {
-      background: var(--panel);
+      gap: 10px;
+      background: rgba(12, 20, 27, 0.85);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .card h3 {
-      color: var(--green);
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    footer {
-      margin-top: 48px;
+      padding: 7px 16px;
+      border-radius: 999px;
       font-size: 12px;
-      color: #5B707D;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--blue);
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(103, 189, 229, 0.15);
+      animation: fadeDown 0.8s ease-out both;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #FFFFFF 30%, #A9D8EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeDown 0.9s ease-out both;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      max-width: 600px;
+      line-height: 1.55;
+      margin-bottom: 26px;
+      animation: fadeDown 1s ease-out both;
+    }
+
+    /* 3D Interactive Robot Showcase Stage */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 4px auto 28px;
+      perspective: 1200px;
+      animation: fadeUp 1.1s ease-out both;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(103, 189, 229, 0.35);
+      background: #0C141B;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(103, 189, 229, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 55px rgba(103, 189, 229, 0.32);
+    }
+
+    .hero-img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      animation: subtleFloat 5s ease-in-out infinite;
+    }
+
+    /* Animated Holographic Laser Scan Line */
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, var(--blue) 35%, var(--green) 50%, var(--blue) 65%, transparent 100%);
+      box-shadow: 0 0 18px var(--blue), 0 0 30px var(--green);
+      opacity: 0.75;
+      animation: scanSweep 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      pointer-events: none;
+    }
+
+    /* HUD Corner Brackets */
+    .hud-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--blue);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+    .tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+    .br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+    /* Live Simulated Voice Command Ticker inside Hero */
+    .voice-hud {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 20, 27, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(129, 219, 168, 0.4);
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      max-width: 92%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 14px;
+    }
+    .wave span {
+      display: block;
+      width: 3px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 2px;
+      animation: eqWave 1s infinite ease-in-out;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .wave span:nth-child(3) { animation-delay: 0.3s; }
+    .wave span:nth-child(4) { animation-delay: 0.45s; }
+
+    #voice-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Animated Download CTA */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 1.2s ease-out both;
+    }
+
+    .download-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 38px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2794C8 0%, #176287 100%);
+      border: 1.5px solid #89D5F7;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow:
+        0 12px 32px rgba(35, 136, 184, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .download-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.2s infinite;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 18px 42px rgba(103, 189, 229, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .download-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .download-icon {
+      width: 22px;
+      height: 22px;
+      animation: bounceDown 1.8s infinite ease-in-out;
+    }
+
+    .sub-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    /* Keyframes */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    @keyframes scanSweep {
+      0% { top: 6%; opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { top: 94%; opacity: 0; }
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: scale(1.01) translateY(0px); }
+      50% { transform: scale(1.03) translateY(-5px); }
+    }
+    @keyframes eqWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    @keyframes btnShimmer {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">METALBOT / CONTROL</div>
-    <h1>Precision Robotics, <span>Voice & Touch</span></h1>
-    <p class="subtitle">
-      Control your MetalBot rover and 3-servo robotic arm with ultra-low-latency dual joysticks, live camera telemetry, and hands-free AI voice task commands.
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="wrapper">
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      <span>METALBOT // AUTONOMOUS ROVER &amp; 3-SERVO ARM</span>
+    </div>
+
+    <h1>METALBOT CONTROL</h1>
+    <p class="tagline">
+      Command your custom rover and 3-servo smart gripper with zero-latency dual joysticks, live camera telemetry, and multi-step AI voice tasks.
     </p>
 
-    <!-- Replace href with your GitHub Releases APK direct link -->
-    <a class="download-btn" href="https://github.com/YOUR_USERNAME/metalbot-controller/releases/latest/download/MetalBot.apk">
-      <span>⬇ Download Android App (APK)</span>
-    </a>
-    <div class="meta">Android 8.0+ · Offline Local Wi-Fi Control · v1.0</div>
+    <!-- Interactive 3D Studio Showcase -->
+    <div class="hero-stage" id="hero-stage">
+      <div class="hero-card" id="hero-card">
+        <img src="metalbot-hero.png" alt="MetalBot Rover with 3-Servo Robotic Arm" class="hero-img" />
+        <div class="scan-line"></div>
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
 
-    <div class="features">
-      <div class="card">
-        <h3>🎙️ AI Voice Task Chaining</h3>
-        <p>Speak natural multi-step instructions like <em>"Forward 30 cm, then pick up"</em> with push-to-talk or single-tap control.</p>
-      </div>
-      <div class="card">
-        <h3>🦾 3-Servo Smart Arm</h3>
-        <p>Full-body base rotation, smooth arm elevation, and adaptive slow-closing gripper tailored to object size.</p>
-      </div>
-      <div class="card">
-        <h3>📳 Haptic Speed Zones</h3>
-        <p>Tactile vibration feedback across slow, mid, and max throttle zones with automatic link-loss safety stop.</p>
+        <div class="voice-hud">
+          <div class="wave">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span id="voice-text">AI: "Forward 30 cm, then pick up"</span>
+        </div>
       </div>
     </div>
 
-    <footer>© 2026 MetalBot Robotics</footer>
-  </div>
+    <!-- Direct APK Download -->
+    <div class="cta-group">
+      <a class="download-btn" href="https://github.com/metalbot/metalbot.github.io/releases/latest/download/MetalBot.apk">
+        <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download MetalBot App (APK)</span>
+      </a>
+      <div class="sub-meta">Android 8.0+ · Direct Offline Wi-Fi Link · Latest Release</div>
+    </div>
+  </main>
+
+  <script>
+    // 1. Live Voice Command Preview Cycler
+    const commands = [
+      'AI: "Forward 30 cm, then pick up"',
+      'AI: "Rotate left 1.5s, then arm down"',
+      'AI: "Smart grip (adaptive force)"',
+      'AI: "Place object, then home"'
+    ];
+    let cmdIdx = 0;
+    const voiceEl = document.getElementById('voice-text');
+    setInterval(() => {
+      cmdIdx = (cmdIdx + 1) % commands.length;
+      voiceEl.style.opacity = '0';
+      setTimeout(() => {
+        voiceEl.textContent = commands[cmdIdx];
+        voiceEl.style.opacity = '1';
+      }, 220);
+    }, 3200);
+    voiceEl.style.transition = 'opacity 0.22s ease';
+
+    // 2. Interactive 3D Tilt on Mouse / Touch Move
+    const stage = document.getElementById('hero-stage');
+    const card = document.getElementById('hero-card');
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // 3. Ambient Cybernetic Particle Field
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 48; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: Math.random() > 0.35 ? 'rgba(103, 189, 229, 0.35)' : 'rgba(129, 219, 168, 0.3)'
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>

@@ -16,22 +16,27 @@
       --green: #81DBA8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
+    html {
+      overflow-x: hidden;
+    }
+
     body {
       background: radial-gradient(circle at 50% 20%, #10202E 0%, var(--bg) 55%, var(--bg-deep) 100%);
       color: #ffffff;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       position: relative;
     }
 
@@ -50,7 +55,7 @@
       z-index: 2;
       width: 100%;
       max-width: 980px;
-      padding: 32px 20px 40px;
+      padding: clamp(20px, 5vw, 44px) clamp(14px, 4vw, 24px) clamp(28px, 6vw, 48px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -61,21 +66,25 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
       background: rgba(12, 20, 27, 0.85);
       border: 1px solid var(--line);
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: clamp(10px, 2.8vw, 12px);
       font-weight: 700;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.2px;
+      line-height: 1.3;
       color: var(--blue);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 0 24px rgba(103, 189, 229, 0.15);
       animation: fadeDown 0.8s ease-out both;
     }
 
     .pulse-dot {
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -85,9 +94,9 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-size: clamp(2rem, 8vw, 4rem);
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       line-height: 1.08;
       margin-bottom: 12px;
       background: linear-gradient(180deg, #FFFFFF 30%, #A9D8EE 100%);
@@ -98,10 +107,11 @@
 
     .tagline {
       color: var(--muted);
-      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      font-size: clamp(0.92rem, 3.6vw, 1.15rem);
       max-width: 600px;
       line-height: 1.55;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
+      padding: 0 4px;
       animation: fadeDown 1s ease-out both;
     }
 
@@ -110,32 +120,33 @@
       position: relative;
       width: 100%;
       max-width: 720px;
-      margin: 4px auto 28px;
+      margin: 4px auto 24px;
       perspective: 1200px;
       animation: fadeUp 1.1s ease-out both;
     }
 
     .hero-card {
       position: relative;
-      border-radius: 24px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid rgba(103, 189, 229, 0.35);
       background: #0C141B;
       box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.75),
-        0 0 40px rgba(103, 189, 229, 0.18);
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        0 0 36px rgba(103, 189, 229, 0.18);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, box-shadow 0.3s ease;
     }
 
     .hero-card:hover {
       box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.85),
-        0 0 55px rgba(103, 189, 229, 0.32);
+        0 28px 64px rgba(0, 0, 0, 0.85),
+        0 0 50px rgba(103, 189, 229, 0.32);
     }
 
     .hero-img {
       width: 100%;
+      aspect-ratio: 16 / 10;
       display: block;
       object-fit: cover;
       animation: subtleFloat 5s ease-in-out infinite;
@@ -157,38 +168,38 @@
     /* HUD Corner Brackets */
     .hud-corner {
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       border-color: var(--blue);
       border-style: solid;
       pointer-events: none;
       opacity: 0.85;
     }
-    .tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
-    .tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
-    .bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
-    .br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+    .tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+    .tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+    .br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
 
     /* Live Simulated Voice Command Ticker inside Hero */
     .voice-hud {
       position: absolute;
-      bottom: 16px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(12, 20, 27, 0.86);
+      background: rgba(12, 20, 27, 0.88);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(129, 219, 168, 0.4);
       border-radius: 999px;
-      padding: 8px 18px;
+      padding: 6px 14px;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-      max-width: 92%;
+      gap: 8px;
+      max-width: calc(100% - 68px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
 
     .wave {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 3px;
@@ -207,15 +218,18 @@
     .wave span:nth-child(4) { animation-delay: 0.45s; }
 
     #voice-text {
-      font-size: 13px;
+      font-size: clamp(11px, 3vw, 13px);
       font-weight: 600;
       color: var(--green);
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     /* Animated Download CTA */
     .cta-group {
+      width: 100%;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -226,19 +240,21 @@
     .download-btn {
       position: relative;
       overflow: hidden;
+      width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 18px 38px;
+      gap: 12px;
+      min-height: 52px;
+      padding: 15px 24px;
       border-radius: 16px;
       background: linear-gradient(135deg, #2794C8 0%, #176287 100%);
       border: 1.5px solid #89D5F7;
       color: #ffffff;
       text-decoration: none;
-      font-size: 1.12rem;
+      font-size: clamp(0.98rem, 4vw, 1.12rem);
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       box-shadow:
         0 12px 32px rgba(35, 136, 184, 0.42),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -258,7 +274,7 @@
     }
 
     .download-btn:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: translateY(-2px);
       box-shadow:
         0 18px 42px rgba(103, 189, 229, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -269,15 +285,28 @@
     }
 
     .download-icon {
-      width: 22px;
-      height: 22px;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
       animation: bounceDown 1.8s infinite ease-in-out;
     }
 
     .sub-meta {
-      font-size: 12.5px;
+      font-size: clamp(11px, 3vw, 12.5px);
       color: var(--muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 480px) {
+      .hero-card {
+        border-radius: 16px;
+      }
+      .voice-hud {
+        bottom: 10px;
+        padding: 5px 12px;
+        max-width: calc(100% - 48px);
+      }
     }
 
     /* Keyframes */
@@ -293,7 +322,7 @@
     }
     @keyframes subtleFloat {
       0%, 100% { transform: scale(1.01) translateY(0px); }
-      50% { transform: scale(1.03) translateY(-5px); }
+      50% { transform: scale(1.025) translateY(-4px); }
     }
     @keyframes eqWave {
       0%, 100% { height: 4px; }
@@ -350,7 +379,7 @@
       </div>
     </div>
 
-<!-- Direct APK Download -->
+    <!-- Direct APK Download -->
     <div class="cta-group">
       <a class="download-btn" href="https://github.com/AMetalBot/ametalbot.github.io/releases/download/v1.0.0/MetalBot.apk">
         <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -384,16 +413,25 @@
     }, 3200);
     voiceEl.style.transition = 'opacity 0.22s ease';
 
-    // 2. Interactive 3D Tilt on Mouse / Touch Move
+    // 2. Interactive 3D Tilt on Pointer / Touch Move
     const stage = document.getElementById('hero-stage');
     const card = document.getElementById('hero-card');
-    stage.addEventListener('mousemove', (e) => {
+    function updateTilt(clientX, clientY) {
       const rect = stage.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-    });
+      const x = (clientX - rect.left) / rect.width - 0.5;
+      const y = (clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    }
+    stage.addEventListener('mousemove', (e) => updateTilt(e.clientX, e.clientY));
+    stage.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
     stage.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+    stage.addEventListener('touchend', () => {
       card.style.transform = 'rotateY(0deg) rotateX(0deg)';
     });
 
